@@ -167,8 +167,8 @@ importers:
   .:
     dependencies:
       sass:
-        specifier: ^1.80.6
-        version: 1.107.1
+        specifier: ^2.0.0
+        version: 2.1.0
     devDependencies:
       stylelint:
         specifier: ^17.0.0
@@ -759,8 +759,8 @@ packages:
   run-parallel@1.2.0:
     resolution: {integrity: sha512-5l4VyZR86LZ/lDxZTR6jqL8AFE2S0IFLMP26AbjsLVADxHdhB/c0GUsH+y39UfCi3dzz8OlQuPmnaJOMoDHQBA==}
 
-  sass@1.107.1:
-    resolution: {integrity: sha512-aJ1/LvxOOb04YhmiBjzZn3jVwdHKol+OVhoMV6fFl02fF9T3i+5Mg9l/CnzqtM+NX5Jn5o3lAbs/ZJivTCLHfQ==}
+  sass@2.1.0:
+    resolution: {integrity: sha512-H7D6hisn2FtUX4w4wWIuhphVdr9ApcPD6Cn1K6ts/leVtOSUtnT03ZcBGhTHTEy3F6nkF6hQiLWSyP5Slx1l1Q==}
     engines: {node: '>=20.19.0'}
     hasBin: true
 
@@ -1361,7 +1361,7 @@ snapshots:
     dependencies:
       queue-microtask: 1.2.3
 
-  sass@1.107.1:
+  sass@2.1.0:
     dependencies:
       chokidar: 5.0.0
       immutable: 5.1.9
