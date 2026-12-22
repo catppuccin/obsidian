@@ -10,6 +10,10 @@
   --nav-item-color-selected: var(--ctp-ui-on-accent);
 }
 
+.search-result:not(.is-collapsed) .search-result-file-title {
+  --nav-item-color-active: var(--text-normal);
+}
+
 .tree-item-flair {
   color: var(--text-muted);
 }
