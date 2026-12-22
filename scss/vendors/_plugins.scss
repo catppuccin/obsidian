@@ -14,8 +14,8 @@
   color: var(--text-muted);
 }
 
-.better-command-palette.better-command-palette .suggestion-item.is-selected:hover .suggestion-flair {
-  color: var(--text-muted);
+.better-command-palette.better-command-palette .suggestion-item.is-selected .suggestion-flair {
+  color: var(--ctp-ui-on-accent);
 }
 
 /*
@@ -50,8 +50,8 @@
 }
 
 .another-quick-switcher__hit_word {
-  background-color: rgb(var(--ctp-rosewater), 60%);
-  color: var(--text-on-accent);
+  background-color: rgb(var(--ctp-rosewater));
+  color: var(--ctp-highlight-text);
 }
 
 /*
@@ -73,11 +73,11 @@
 }
 
 .omnisearch-default-highlight {
-  color: var(--text-on-accent);
+  color: var(--ctp-highlight-text);
 }
 
 .omnisearch-result.is-selected .omnisearch-default-highlight {
-  background-color: rgb(var(--ctp-rosewater), 60%);
+  background-color: rgb(var(--ctp-rosewater));
 }
 
 .omnisearch-result:not(.is-selected) .omnisearch-highlight.omnisearch-default-highlight {
@@ -88,7 +88,7 @@
   .omnisearch-result__folder-path > span,
   .omnisearch-result__extension,
   .omnisearch-result__counter {
-    color: var(--text-faint);
+    color: var(--ctp-ui-on-accent);
   }
 }
 
@@ -97,84 +97,39 @@
 * MAKE.md
 */
 
-body:not(.is-mobile) .mk-main-menu-button:hover {
-  background-color: rgb(var(--ctp-accent));
-  color: var(--text-on-accent);
-}
-
-.ctp-full-palette .mk-sidebar-item {
-
-  &:hover {
-    background-color: rgb(var(--ctp-pink));
-    color: var(--text-on-accent);
-  }
-
-  &:hover svg {
-    color: var(--text-on-accent);
-  }
-}
-
-.ctp-full-palette .mk-sidebar-item-active {
-  box-shadow:
-    inset 0 0 4px rgb(var(--ctp-crust)),
-    inset 0 0 6px rgb(var(--ctp-base));
-  outline: 1px solid rgb(var(--ctp-surface1));
+body:not(.is-mobile) .mk-main-menu-button:hover,
+.mk-sidebar-item:hover,
+body:not(.is-mobile) .mk-tree-item:hover {
+  background-color: var(--ctp-ui-hover);
+  color: var(--text-normal);
 
   svg {
-    color: rgb(var(--ctp-pink)) !important;
-  }
-
-  &:hover svg,
-  &:hover {
-    background-color: rgb(var(--ctp-pink));
-    box-shadow: none;
-    color: var(--text-on-accent) !important;
-  }
-}
-
-.mk-sidebar-item {
-
-  &:hover {
-    background-color: rgb(var(--ctp-accent));
-    color: var(--text-on-accent);
-  }
-
-  &:hover svg {
-    color: var(--text-on-accent);
+    color: var(--ctp-ui-accent-text);
   }
 }
 
 .mk-sidebar-item-active {
-  box-shadow:
-    inset 0 0 4px rgb(var(--ctp-crust)),
-    inset 0 0 6px rgb(var(--ctp-base));
+  color: var(--ctp-ui-accent-text);
   outline: 1px solid rgb(var(--ctp-surface1));
 
   svg {
-    color: rgb(var(--ctp-accent)) !important;
+    color: var(--ctp-ui-accent-text) !important;
   }
 
-  &:hover svg,
   &:hover {
-    background-color: rgb(var(--ctp-accent));
-    box-shadow: none;
-    color: var(--text-on-accent) !important;
+    background-color: var(--ctp-ui-hover);
+    color: var(--ctp-ui-accent-text);
   }
 }
 
-body:not(.is-mobile) .mk-tree-item:hover {
-  background-color: rgb(var(--ctp-accent));
-  color: var(--text-on-accent);
-}
-
-.mk-tree-item:hover svg {
-  color: var(--text-on-accent) !important;
-}
-
-.mk-options-menu__suggestions li.is-active,
 .mk-options-menu__suggestions li:hover {
-  background-color: rgb(var(--ctp-accent));
-  color: var(--text-on-accent);
+  background-color: var(--ctp-ui-hover);
+  color: var(--text-normal);
+}
+
+.mk-options-menu__suggestions li.is-active {
+  background-color: var(--ctp-ui-accent-color);
+  color: var(--ctp-ui-on-accent);
 }
 
 .mk-file-context-field,
@@ -184,7 +139,7 @@ body:not(.is-mobile) .mk-tree-item:hover {
 }
 
 .mk-file-context-field-new button:hover {
-  color: rgb(var(--ctp-accent)) !important;
+  color: var(--ctp-ui-accent-text) !important;
 }
 
 body:not(.is-mobile) .mk-folder-buttons button {
@@ -200,50 +155,16 @@ body:not(.is-mobile) .mk-folder-buttons button {
   }
 }
 
-/*
-* TODO: Some of this is redundant in that it's css from app.css
-* but not required for the theme to work when MAKE.md is off, so
-* it should be simplified at some point.
-*/
+/* MAKE.md and Folder Notes */
 
-body:not(.is-grabbing).ctp-full-palette .mk-sidebar {
-  --nav-item-background-active: rgb(var(--ctp-mauve));
-  --nav-item-background-selected: rgb(var(--ctp-mauve));
-  --nav-item-color-active: var(--text-on-accent);
-  --nav-item-color-selected: var(--text-on-accent);
-}
-
-body:not(.is-grabbing .ctp-full-palette) .mk-sidebar {
-  --nav-item-background-active: rgb(var(--ctp-accent), 90%);
-  --nav-item-background-selected: rgb(var(--ctp-accent), 90%);
-  --nav-item-color-active: var(--text-on-accent);
-  --nav-item-color-selected: var(--text-on-accent);
-}
-
-/**
-* 1.  Folder Notes, issue #67
-*/
-
-body:not(.disable-folder-highlight) .tree-item-self.fn-is-active,
-body.ctp-full-palette:not(.disable-folder-highlight) .tree-item-self.fn-is-active {
-  --nav-item-background-active: rgb(var(--ctp-mauve));
-  --nav-item-background-selected: rgb(var(--ctp-mauve));
-  --nav-item-color-active: var(--text-on-accent);
-  --nav-item-color-selected: var(--text-on-accent);
-}
-
+body:not(.is-grabbing) .mk-sidebar,
 body:not(.disable-folder-highlight) .tree-item-self.fn-is-active {
-  --nav-item-background-active: rgb(var(--ctp-accent));
-  --nav-item-background-selected: rgb(var(--ctp-accent));
-  --nav-item-color-active: var(--text-on-accent);
-  --nav-item-color-selected: var(--text-on-accent);
-}
-
-body:not(.is-grabbing) .tree-item-self.fn-is-active:hover {
-  --nav-item-background-active: rgb(var(--ctp-accent), 90%);
-  --nav-item-background-selected: rgb(var(--ctp-accent), 90%);
-  --nav-item-color-active: var(--text-on-accent);
-  --nav-item-color-selected: var(--text-on-accent);
+  --nav-item-background-active: var(--ctp-ui-accent-color);
+  --nav-item-background-selected: var(--ctp-ui-accent-color);
+  --nav-item-color-active: var(--ctp-ui-on-accent);
+  --nav-item-color-selected: var(--ctp-ui-on-accent);
+  --nav-item-color-hover: var(--ctp-ui-on-accent);
+  --nav-item-background-hover: var(--ctp-ui-accent-color);
 }
 
 /**
@@ -253,11 +174,11 @@ body:not(.is-grabbing) .tree-item-self.fn-is-active:hover {
 .active.svelte-q3wqg9, .day.svelte-q3wqg9:active,
 .active.today.svelte-q3wqg9{
   background-color: rgb(var(--ctp-green)) !important;
-  color: var(--text-on-accent) !important;
+  color: var(--ctp-highlight-text) !important;
 }
 
 .today.svelte-q3wqg9{
-  background-color: rgb(var(--ctp-accent)) !important;
+  background-color: var(--ctp-ui-accent-color) !important;
   color: var(--text-on-accent) !important;
 }
 
@@ -297,10 +218,3 @@ body:not(.is-grabbing) .tree-item-self.fn-is-active:hover {
 .suggestion-item.is-selected .EA-shortcode span.EA-hl {
   color: var(--text-on-accent);
 }
-
-/* Make Style Settings accent selection use choice for active items  */
-
-  body.css-settings-manager:not(.is-phone, .ctp-full-palette) .horizontal-tab-nav-item.is-active,
-  body.css-settings-manager:not(.is-phone, .ctp-full-palette) .vertical-tab-nav-item.is-active {
-    --ctp-accent: unset
-  }
