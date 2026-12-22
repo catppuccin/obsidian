@@ -4,14 +4,7 @@
 
 @media (hover: hover) {
   :is(.clickable-icon, .mod-left-split .workspace-tab-header, .mod-right-split .workspace-tab-header):not([aria-disabled="true"], :disabled, .modal-close-button, .workspace-tab-header-inner-close-button, [aria-label="Clear search history"]):hover {
-    --icon-color-hover: var(--ctp-ui-accent-text);
-
     background-color: var(--ctp-ui-hover);
-    color: var(--ctp-ui-accent-text);
-
-    svg {
-      color: inherit;
-    }
   }
 }
 

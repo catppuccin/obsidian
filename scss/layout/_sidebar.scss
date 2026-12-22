@@ -20,18 +20,8 @@
 
 @media (hover: hover) {
   body:not(.is-grabbing) :is(.nav-file-title, .nav-folder-title, .tree-item-self.is-clickable):not(.is-active, .is-selected, body:not(.disable-folder-highlight) .fn-is-active):hover {
-    --collapse-icon-color: var(--ctp-ui-accent-text);
-    --collapse-icon-color-collapsed: var(--ctp-ui-accent-text);
-    --nav-collapse-icon-color: var(--ctp-ui-accent-text);
-    --nav-collapse-icon-color-collapsed: var(--ctp-ui-accent-text);
-    --icon-color: var(--ctp-ui-accent-text);
-
     background-color: var(--ctp-ui-hover);
     color: var(--text-normal);
-
-    > .tree-item-icon {
-      color: var(--ctp-ui-accent-text);
-    }
   }
 
   body:not(.is-grabbing) .nav-folder.mod-root > .nav-folder-title:not(.is-active, .is-selected):hover {
