@@ -1,49 +1,87 @@
-.horizontal-tab-nav-item:hover,
-.vertical-tab-nav-item:hover {
-  background-color: rgb(var(--ctp-accent));
-  color: var(--text-on-accent);
-}
-
-.horizontal-tab-nav-item.is-active,
-.vertical-tab-nav-item.is-active {
-  background-color: rgb(var(--ctp-accent));
-
-  &:hover {
-    background-color: rgb(var(--ctp-accent));
-  }
-}
-
-.search-result:not(.is-collapsed) .search-result-file-title {
-  --nav-item-color-active: var(--text-normal);
-}
-
-:not(.is-grabbing) .nav-file-title:hover,
-:not(.is-grabbing) .nav-folder-title:hover,
-.nav-file-title.is-active,
-.nav-folder-title.is-active,
-.tree-item-self.is-clickable:hover {
-  --nav-item-background-active: rgb(var(--ctp-accent));
-  --nav-item-background-hover: rgb(var(--ctp-accent));
-  --nav-item-color-hover: var(--text-on-accent);
-  --nav-item-color-active: var(--text-on-accent);
-}
-
-.nav-folder.mod-root > .nav-folder-title:hover {
-  color: rgb(var(--text-normal));
+.nav-file-title,
+.nav-folder-title,
+.tree-item-self.is-clickable {
+  --nav-item-weight-hover: var(--nav-item-weight);
+  --nav-item-background-hover: var(--ctp-ui-hover);
+  --nav-item-color-hover: var(--text-normal);
+  --nav-item-background-active: var(--ctp-ui-accent-color);
+  --nav-item-background-selected: var(--ctp-ui-accent-color);
+  --nav-item-color-active: var(--ctp-ui-on-accent);
+  --nav-item-color-selected: var(--ctp-ui-on-accent);
 }
 
 .tree-item-flair {
   color: var(--text-muted);
 }
 
-.tree-item-self:hover .tree-item-flair {
-  color: var(--text-on-accent);
+@media (hover: hover) {
+  body:not(.is-grabbing) :is(.nav-file-title, .nav-folder-title, .tree-item-self.is-clickable):not(.is-active, .is-selected, body:not(.disable-folder-highlight) .fn-is-active):hover {
+    --collapse-icon-color: var(--ctp-ui-accent-text);
+    --collapse-icon-color-collapsed: var(--ctp-ui-accent-text);
+    --nav-collapse-icon-color: var(--ctp-ui-accent-text);
+    --nav-collapse-icon-color-collapsed: var(--ctp-ui-accent-text);
+    --icon-color: var(--ctp-ui-accent-text);
+
+    background-color: var(--ctp-ui-hover);
+    color: var(--text-normal);
+
+    > .tree-item-icon {
+      color: var(--ctp-ui-accent-text);
+    }
+  }
+
+  body:not(.is-grabbing) .nav-folder.mod-root > .nav-folder-title:not(.is-active, .is-selected):hover {
+    background-color: transparent;
+    color: var(--text-normal);
+  }
+
+  .workspace-leaf-content[data-type="file-explorer"] .nav-folder-title[data-path]:not([data-path="/"], [data-path*="/"]) {
+    padding-inline-start: 6px;
+
+    > .tree-item-icon {
+      position: static;
+      display: flex;
+      width: var(--icon-s);
+      min-width: var(--icon-s);
+      box-sizing: border-box;
+      flex: 0 0 var(--icon-s);
+      align-items: center;
+      align-self: center;
+      justify-content: center;
+      padding: 0;
+      margin: 0;
+      inset: auto;
+      margin-inline-end: 4px;
+      transform: none;
+    }
+  }
 }
 
-@media (hover: hover) {
-  .backlink-pane > .tree-item-self.is-clickable.is-collapsed:hover,
-  .outgoing-link-pane > .tree-item-self.is-clickable.is-collapsed:hover {
-    color: var(--text-on-accent);
+body:is(.theme-dark, .theme-light) :is(.nav-file-title, .nav-folder-title, .tree-item-self):is(.is-active, .is-selected),
+body:not(.disable-folder-highlight) .tree-item-self.fn-is-active {
+  --background-modifier-hover: var(--ctp-ui-accent-color);
+  --background-modifier-active-hover: var(--ctp-ui-accent-color);
+  --nav-item-background-hover: var(--ctp-ui-accent-color);
+  --nav-item-background-active: var(--ctp-ui-accent-color);
+  --nav-item-background-selected: var(--ctp-ui-accent-color);
+  --nav-item-color-hover: var(--ctp-ui-on-accent);
+  --nav-item-color-active: var(--ctp-ui-on-accent);
+  --nav-item-color-selected: var(--ctp-ui-on-accent);
+  --collapse-icon-color: var(--ctp-ui-on-accent);
+  --collapse-icon-color-collapsed: var(--ctp-ui-on-accent);
+  --nav-collapse-icon-color: var(--ctp-ui-on-accent);
+  --nav-collapse-icon-color-collapsed: var(--ctp-ui-on-accent);
+  --icon-color: var(--ctp-ui-on-accent);
+
+  background-color: var(--ctp-ui-accent-color) !important;
+  color: var(--ctp-ui-on-accent);
+
+  &:hover {
+    color: var(--ctp-ui-on-accent);
+  }
+
+  :is(.tree-item-icon, .tree-item-flair, .nav-file-title-content, .nav-folder-title-content, .tree-item-inner) {
+    color: var(--ctp-ui-on-accent);
   }
 }
 
@@ -68,38 +106,7 @@
 
 .is-flashing .nav-folder-title,
 .is-flashing .nav-file-title {
-  color: var(--text-on-accent);
-}
-
-/*
-* Bookmarks
-*/
-
-.tree-item-self.is-selected {
-  background-color: rgb(var(--ctp-accent));
-  color: var(--text-on-accent);
-
-  .tree-item-icon {
-    color: var(--text-on-accent);
-  }
-}
-
-body:not(.is-grabbing) .tree-item-self.is-active:hover,
-.tree-item-self.is-active {
-  --nav-item-color-active: var(--text-on-accent);
-  --nav-item-background-active: rgb(var(--ctp-accent));
-
-  .tree-item-icon {
-    --icon-color: var(--text-on-accent);
-  }
-}
-
-@media (hover: hover) {
-  body:not(.is-grabbing) .tree-item-self.is-clickable:hover {
-    .tree-item-icon {
-      --icon-color: var(--text-on-accent);
-    }
-  }
+  color: var(--ctp-highlight-text);
 }
 
 .theme-dark,
@@ -127,21 +134,11 @@ body:not(.is-grabbing) .tree-item-self.is-active:hover,
 }
 
 .theme-dark {
-  --sidebar-contrast-color: var(--sidebar-rosewater);
-  --sidebar-background-contrast: 15%;
-  --sidebar-foreground-contrast: 40%;
   --sidebar-medium-contrast: 20%;
-  --sidebar-active-contrast: 10%;
-
-  --nav-item-weight-hover: bold;
 }
 
 .theme-light {
-  --sidebar-contrast-color: var(--sidebar-text);
-  --sidebar-background-contrast: 18%;
-  --sidebar-foreground-contrast: 72%;
   --sidebar-medium-contrast: 72%;
-  --sidebar-active-contrast: 16%;
 }
 
 /**
@@ -500,59 +497,20 @@ body.ctp-numbered-folder-colors {
     [data-path^="8"],
     [data-path^="9"]
   ) {
-    color: var(--sidebar-folder-color);
     border-radius: 5px;
 
     --nav-item-color: var(--sidebar-folder-color);
-    --nav-item-color-hover: color-mix(
-      in srgb,
-      var(--sidebar-folder-color) var(--sidebar-foreground-contrast),
-      var(--sidebar-contrast-color)
-    );
-    --nav-item-background-hover: color-mix(
-      in srgb,
-      var(--sidebar-folder-color) var(--sidebar-background-contrast),
-      transparent
-    );
     --background-modifier-border-focus: color-mix(
       in srgb,
       var(--sidebar-folder-color) 40%,
       transparent
     );
-    --nav-collapse-icon-color: color-mix(
-      in srgb,
-      var(--sidebar-folder-color) 60%,
-      transparent
-    );
-  }
 
-  .nav-folder-title:is(
-      [data-path^="0"],
-      [data-path^="1"],
-      [data-path^="2"],
-      [data-path^="3"],
-      [data-path^="4"],
-      [data-path^="5"],
-      [data-path^="6"],
-      [data-path^="7"],
-      [data-path^="8"],
-      [data-path^="9"]
-    )
-    .nav-folder-title-content,
-  .nav-folder-title:is(
-      [data-path^="0"],
-      [data-path^="1"],
-      [data-path^="2"],
-      [data-path^="3"],
-      [data-path^="4"],
-      [data-path^="5"],
-      [data-path^="6"],
-      [data-path^="7"],
-      [data-path^="8"],
-      [data-path^="9"]
-    )
-    .nav-folder-title-content::before {
-    color: var(--sidebar-folder-color);
+    &:not(:hover, .is-active, .is-selected, body:not(.disable-folder-highlight) .fn-is-active) {
+      --nav-collapse-icon-color: var(--sidebar-folder-color);
+
+      color: var(--nav-item-color);
+    }
   }
 
   .nav-folder-title:is(
@@ -607,32 +565,20 @@ body.ctp-numbered-folder-colors {
         )
     )
     .nav-file-title {
-    color: color-mix(
-      in srgb,
-      var(--sidebar-folder-color) var(--sidebar-medium-contrast),
-      var(--sidebar-default-text-color)
-    );
-
     --nav-item-color: color-mix(
       in srgb,
       var(--sidebar-folder-color) var(--sidebar-medium-contrast),
       var(--sidebar-default-text-color)
-    );
-    --nav-item-background-hover: color-mix(
-      in srgb,
-      var(--sidebar-folder-color) var(--sidebar-background-contrast),
-      transparent
     );
     --background-modifier-border-focus: color-mix(
       in srgb,
       var(--sidebar-folder-color) 40%,
       transparent
     );
-    --nav-item-background-active: color-mix(
-      in srgb,
-      var(--sidebar-folder-color) var(--sidebar-active-contrast),
-      transparent
-    );
+
+    &:not(:hover, .is-active, .is-selected, body:not(.disable-folder-highlight) .fn-is-active) {
+      color: var(--nav-item-color);
+    }
   }
 
   .nav-folder:has(
@@ -654,98 +600,14 @@ body.ctp-numbered-folder-colors {
   }
 }
 
-body.ctp-tighten-sidebar-padding {
-  @media only screen and (min-width: 768px) {
+@media only screen and (min-width: 768px) {
+  body.ctp-tighten-sidebar-padding .workspace-leaf-content[data-type="file-explorer"] {
     .nav-file-title,
     .nav-folder-title {
-      padding-top: 3px;
-      padding-right: 5px;
-      padding-bottom: 2px;
-      padding-left: 24px;
+      --nav-item-padding: 3px var(--size-4-2) 2px var(--size-4-6);
+      --nav-item-parent-padding: var(--nav-item-padding);
+
+      padding-block: 3px 2px !important;
     }
-  }
-}
-
-body.ctp-numbered-folder-colors {
-  .nav-folder-title:is(
-      [data-path^="0"],
-      [data-path^="1"],
-      [data-path^="2"],
-      [data-path^="3"],
-      [data-path^="4"],
-      [data-path^="5"],
-      [data-path^="6"],
-      [data-path^="7"],
-      [data-path^="8"],
-      [data-path^="9"]
-    ):is(:hover, .is-active) {
-    background-color: var(--sidebar-folder-color);
-    --nav-collapse-icon-color: var(--sidebar-crust);
-  }
-
-  .nav-folder-title:is(
-      [data-path^="0"],
-      [data-path^="1"],
-      [data-path^="2"],
-      [data-path^="3"],
-      [data-path^="4"],
-      [data-path^="5"],
-      [data-path^="6"],
-      [data-path^="7"],
-      [data-path^="8"],
-      [data-path^="9"]
-    ):is(:hover, .is-active)
-    .nav-folder-title-content,
-  .nav-folder-title:is(
-      [data-path^="0"],
-      [data-path^="1"],
-      [data-path^="2"],
-      [data-path^="3"],
-      [data-path^="4"],
-      [data-path^="5"],
-      [data-path^="6"],
-      [data-path^="7"],
-      [data-path^="8"],
-      [data-path^="9"]
-    ):is(:hover, .is-active)
-    .nav-folder-title-content::before {
-    color: var(--sidebar-crust);
-  }
-
-  .nav-folder:has(
-      > .nav-folder-title:is(
-          [data-path^="0"],
-          [data-path^="1"],
-          [data-path^="2"],
-          [data-path^="3"],
-          [data-path^="4"],
-          [data-path^="5"],
-          [data-path^="6"],
-          [data-path^="7"],
-          [data-path^="8"],
-          [data-path^="9"]
-        )
-    )
-    .nav-file-title:is(:hover, .is-active) {
-    background-color: var(--sidebar-folder-color);
-  }
-
-  .nav-folder:has(
-      > .nav-folder-title:is(
-          [data-path^="0"],
-          [data-path^="1"],
-          [data-path^="2"],
-          [data-path^="3"],
-          [data-path^="4"],
-          [data-path^="5"],
-          [data-path^="6"],
-          [data-path^="7"],
-          [data-path^="8"],
-          [data-path^="9"]
-        )
-    )
-    .nav-file-title:is(:hover, .is-active)
-    .nav-file-title-content {
-    color: var(--sidebar-crust);
   }
 }

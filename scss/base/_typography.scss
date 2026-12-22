@@ -114,7 +114,7 @@ h6,
 .cm-s-obsidian span.cm-formatting-highlight,
 .cm-s-obsidian span.cm-highlight {
   background-color: var(--highlight-background);
-  color: var(--text-on-accent);
+  color: var(--ctp-highlight-text);
 
   &.cm-em,
   em {
@@ -124,7 +124,7 @@ h6,
         rgb(var(--ctp-green), 80%),
         rgb(var(--ctp-green), 80%),
       );
-    color: var(--text-on-accent);
+    color: var(--ctp-highlight-text);
     text-align: left;
   }
 
@@ -136,7 +136,7 @@ h6,
         rgb(var(--ctp-sapphire), 80%),
         rgb(var(--ctp-sapphire), 80%)
       );
-    color: var(--text-on-accent);
+    color: var(--ctp-highlight-text);
   }
 
   &.cm-strikethrough,
@@ -147,7 +147,7 @@ h6,
         rgb(var(--ctp-red), 80%),
         rgb(var(--ctp-red), 80%)
       );
-    color: var(--text-on-accent);
+    color: var(--ctp-highlight-text);
   }
 }
 
@@ -176,7 +176,7 @@ h6,
 
 .cm-s-obsidian span.cm-formatting-highlight,
 .cm-s-obsidian span.cm-highlight {
-    --caret-color: var(--text-on-accent);
+    --caret-color: var(--ctp-highlight-text);
 
     caret-color: var(--caret-color);
 }
@@ -267,4 +267,17 @@ should have. Hopefully it doesn't break anything!
 .tooltip.mod-error.mod-left .tooltip-arrow {
   border-bottom: 5px solid transparent;
   border-left-color: rgb(var(--ctp-red), 60%);
+}
+
+
+.markdown-rendered :not(pre) > code:not(pre code),
+.markdown-source-view.mod-cm6 .cm-inline-code:not(.cm-formatting) {
+  color: rgb(var(--ctp-mauve));
+}
+
+.theme-light :is(
+  .markdown-rendered :not(pre) > code:not(pre code),
+  .markdown-source-view.mod-cm6 .cm-inline-code:not(.cm-formatting)
+) {
+  color: color-mix(in srgb, rgb(var(--ctp-mauve)) 85%, black);
 }

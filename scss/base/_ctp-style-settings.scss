@@ -1991,75 +1991,103 @@ settings:
 }
 
 /* ------------------Selecting Accents------------------- */
+.theme-dark,
+.theme-light {
+  --ctp-accent: var(--ctp-lavender);
+  --ctp-ui-accent: var(--ctp-accent);
+}
 
 .ctp-full-palette {
   --ctp-accent: var(--ctp-lavender);
+  --ctp-ui-accent: var(--ctp-accent);
 }
 
 .ctp-accent-rosewater {
   --ctp-accent: var(--ctp-rosewater);
+  --ctp-ui-accent: var(--ctp-rosewater);
 }
 
 .ctp-accent-flamingo {
   --ctp-accent: var(--ctp-flamingo);
+  --ctp-ui-accent: var(--ctp-flamingo);
 }
 
 .ctp-accent-pink {
   --ctp-accent: var(--ctp-pink);
+  --ctp-ui-accent: var(--ctp-pink);
 }
 
 .ctp-accent-mauve {
   --ctp-accent: var(--ctp-mauve);
+  --ctp-ui-accent: var(--ctp-accent);
 }
 
 .ctp-accent-red {
   --ctp-accent: var(--ctp-red);
+  --ctp-ui-accent: var(--ctp-red);
 }
 
 .ctp-accent-maroon {
   --ctp-accent: var(--ctp-maroon);
+  --ctp-ui-accent: var(--ctp-maroon);
 }
 
 .ctp-accent-peach {
   --ctp-accent: var(--ctp-peach);
+  --ctp-ui-accent: var(--ctp-peach);
 }
 
 .ctp-accent-yellow {
   --ctp-accent: var(--ctp-yellow);
+  --ctp-ui-accent: var(--ctp-yellow);
 }
 
 .ctp-accent-green {
   --ctp-accent: var(--ctp-green);
+  --ctp-ui-accent: var(--ctp-green);
 }
 
 .ctp-accent-teal {
   --ctp-accent: var(--ctp-teal);
+  --ctp-ui-accent: var(--ctp-teal);
 }
 
 .ctp-accent-sky {
   --ctp-accent: var(--ctp-sky);
+  --ctp-ui-accent: var(--ctp-sky);
 }
 
 .ctp-accent-sapphire {
   --ctp-accent: var(--ctp-sapphire);
+  --ctp-ui-accent: var(--ctp-sapphire);
 }
 
 .ctp-accent-blue {
   --ctp-accent: var(--ctp-blue);
+  --ctp-ui-accent: var(--ctp-blue);
 }
 
 .ctp-accent-lavender {
   --ctp-accent: var(--ctp-lavender);
+  --ctp-ui-accent: var(--ctp-lavender);
 }
 
 /* ------------------Actual Configs-------------------- */
 .theme-dark,
 .theme-light {
+  --ctp-ui-hover: rgb(var(--ctp-surface0));
+  --ctp-ui-accent-color: rgb(var(--ctp-ui-accent));
+  --ctp-ui-accent-text: var(--ctp-ui-accent-color);
+  --ctp-ui-on-accent: rgb(var(--ctp-mantle));
+  --ctp-highlight-text: rgb(var(--ctp-mantle));
+  --ctp-danger-text: rgb(var(--ctp-mantle));
   --background-primary: rgb(var(--ctp-base));
   --background-primary-rgb: var(--ctp-base);
   --background-primary-alt: rgb(var(--ctp-mantle));
   --background-secondary: rgb(var(--ctp-mantle));
   --background-secondary-alt: rgb(var(--ctp-crust));
+  --background-modifier-hover: var(--ctp-ui-hover);
+  --background-modifier-active-hover: var(--ctp-ui-hover);
   --background-modifier-border: rgb(var(--ctp-surface0));
   --background-modifier-form-field: rgb(var(--ctp-crust), 30%);
   --background-modifier-form-field-highlighted: rgb(var(--ctp-crust), 22%);
@@ -2070,27 +2098,27 @@ settings:
   --background-modifier-error-rgb: var(--ctp-red);
   --background-modifier-error-hover: rgb(var(--ctp-red), 100%);
   --background-modifier-cover: rgb(var(--ctp-crust), 90%);
-  --color-accent: rgb(var(--ctp-accent));
-  --color-accent-1: rgb(var(--ctp-accent));
-  --color-accent-2: rgb(var(--ctp-accent), 90%);
-  --text-accent: rgb(var(--ctp-accent));
-  --text-accent-hover: rgb(var(--ctp-accent));
+  --color-accent: var(--ctp-ui-accent-color);
+  --color-accent-1: var(--ctp-ui-accent-color);
+  --color-accent-2: var(--ctp-ui-accent-color);
+  --text-accent: var(--ctp-ui-accent-text);
+  --text-accent-hover: var(--ctp-ui-accent-text);
   --text-normal: rgb(var(--ctp-text));
   --text-muted: rgb(var(--ctp-subtext0));
   --text-muted-rgb: var(--ctp-subtext0);
-  --text-faint: rgb(var(--ctp-surface1));
+  --text-faint: rgb(var(--ctp-overlay1));
   --text-error: rgb(var(--ctp-red));
   --text-error-hover: rgb(var(--ctp-red), 80%);
   --text-highlight-bg: rgb(var(--ctp-rosewater), 100%);
   --text-highlight-bg-active: rgb(var(--ctp-rosewater), 100%);
   --text-selection: rgb(var(--ctp-overlay2), 30%);
-  --text-on-accent: rgb(var(--ctp-mantle));
-  --text-on-accent-inverted: rgb(var(--ctp-mantle));
+  --text-on-accent: var(--ctp-ui-on-accent);
+  --text-on-accent-inverted: var(--ctp-ui-on-accent);
   --interactive-normal: rgb(var(--ctp-surface0));
   --interactive-hover: rgb(var(--ctp-surface1));
-  --interactive-accent: rgb(var(--ctp-accent));
-  --interactive-accent-rgb: var(--ctp-accent);
-  --interactive-accent-hover: rgb(var(--ctp-accent));
+  --interactive-accent: var(--ctp-ui-accent-color);
+  --interactive-accent-rgb: var(--ctp-ui-accent);
+  --interactive-accent-hover: var(--ctp-ui-accent-color);
   --interactive-success: rgb(var(--ctp-green));
   --scrollbar-active-thumb-bg: rgb(var(--ctp-text), 20%);
   --scrollbar-bg: rgb(var(--ctp-text), 5%);
@@ -2122,12 +2150,34 @@ settings:
   color-scheme: dark;
 
   --highlight-mix-blend-mode: lighten;
+  --code-comment: rgb(var(--ctp-overlay2));
 }
 
 .theme-light {
   color-scheme: light;
 
   --highlight-mix-blend-mode: darken;
+  --code-comment: rgb(var(--ctp-subtext1));
+  --ctp-ui-accent-text: color-mix(in srgb, var(--ctp-ui-accent-color) 45%, black);
+  --ctp-ui-on-accent: white;
+  --ctp-highlight-text: #000;
+  --ctp-danger-text: white;
+}
+
+.theme-light:is(
+  .ctp-accent-rosewater,
+  .ctp-accent-flamingo,
+  .ctp-accent-pink,
+  .ctp-accent-maroon,
+  .ctp-accent-peach,
+  .ctp-accent-yellow,
+  .ctp-accent-green,
+  .ctp-accent-teal,
+  .ctp-accent-sky,
+  .ctp-accent-sapphire,
+  .ctp-accent-lavender
+) {
+  --ctp-ui-on-accent: #000;
 }
 
 /* ------------------CSS Snippets------------------ */

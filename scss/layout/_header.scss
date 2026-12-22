@@ -1,7 +1,4 @@
-.view-header-title-parent .view-header-breadcrumb {
-
-  &:hover {
-    background-color: rgb(var(--ctp-accent));
-    color: var(--text-on-accent);
-  }
+.view-header-title-parent .view-header-breadcrumb:hover {
+  background-color: var(--ctp-ui-hover);
+  color: var(--text-normal);
 }

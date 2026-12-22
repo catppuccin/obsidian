@@ -292,8 +292,8 @@ body {
   --icon-l-stroke-width: 1.75px;
   --icon-xl-stroke-width: 1.25px;
   --icon-color: var(--text-muted);
-  --icon-color-hover: var(--text-on-accent);
-  --icon-color-active: var(--text-accent);
+  --icon-color-hover: var(--ctp-ui-accent-text);
+  --icon-color-active: var(--ctp-ui-accent-text);
   --icon-color-focused: var(--text-normal);
   --icon-opacity: 1;
   --icon-opacity-hover: 1;
@@ -373,13 +373,13 @@ body {
   /* File navigator */
   --nav-item-size: var(--font-ui-small);
   --nav-item-color: var(--text-muted);
-  --nav-item-color-hover: var(--text-on-accent);
+  --nav-item-color-hover: var(--text-normal);
   --nav-item-color-active: var(--text-on-accent);
   --nav-item-color-selected: var(--text-on-accent);
   --nav-item-color-highlighted: var(--text-accent-hover);
   --nav-item-background-hover: var(--background-modifier-hover);
-  --nav-item-background-active: var(--background-modifier-hover);
-  --nav-item-background-selected: hsl(var(--color-accent-hsl), 20%);
+  --nav-item-background-active: var(--interactive-accent);
+  --nav-item-background-selected: var(--interactive-accent);
   --nav-item-padding: var(--size-4-1) var(--size-4-2) var(--size-4-1)
     var(--size-4-6);
   --nav-item-parent-padding: var(--nav-item-padding);
@@ -488,7 +488,7 @@ body {
   --slider-thumb-radius: 50%;
   --slider-s-thumb-size: 15px;
   --slider-s-thumb-position: -5px;
-  --slider-track-background: var(--background-modifier-border);
+  --slider-track-background: rgb(var(--ctp-surface2));
   --slider-track-height: 3px;
 
   /* Status bar */
@@ -567,9 +567,9 @@ body {
   --tag-decoration: none;
   --tag-decoration-hover: underline;
   --tag-background: transparent;
-  --tag-background-hover: 0;
-  --tag-border-color: hsl(var(--interactive-accent-hsl), 10%);
-  --tag-border-color-hover: hsl(var(--interactive-accent-hsl), 15%);
+  --tag-background-hover: transparent;
+  --tag-border-color: rgb(var(--ctp-accent), 10%);
+  --tag-border-color-hover: rgb(var(--ctp-accent), 15%);
   --tag-border-width: 0;
   --tag-padding-x: 0;
   --tag-padding-y: 0;
