@@ -9,19 +9,16 @@
   color: var(--canvas-color);
 }
 
-.canvas-controls button:hover {
-  --interactive-hover: rgb(var(--ctp-accent));
-  --text-normal: var(--text-on-accent);
-}
-
-.canvas-controls button:disabled:hover {
-  opacity: 40%;
-}
-
 @media (hover: hover) {
-  .canvas-control-item:hover {
-    background-color: rgb(var(--ctp-pink));
-    color: var(--text-on-accent);
+  :is(.canvas-controls button, .canvas-control-item):not(:disabled, [aria-disabled="true"]):hover {
+    --interactive-hover: var(--ctp-ui-hover);
+
+    background-color: var(--ctp-ui-hover);
+    color: var(--ctp-ui-accent-text);
+
+    svg {
+      color: inherit;
+    }
   }
 }
 

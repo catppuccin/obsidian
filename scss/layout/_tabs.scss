@@ -1,43 +1,34 @@
-.mod-vertical .workspace-tab-header:not(.is-active):hover .workspace-tab-header-inner {
-  --background-modifier-hover: rgb(var(--ctp-accent));
-  --background-modifier-active-hover: rgb(var(--ctp-accent));
-
-  .workspace-tab-header-inner-title {
-    color: var(--text-normal);
+@media (hover: hover) {
+  .workspace-tab-header:not(.is-active):hover .workspace-tab-header-inner {
+    --background-modifier-hover: var(--ctp-ui-hover);
+    --background-modifier-active-hover: var(--ctp-ui-hover);
   }
 
-  svg {
-    color: var(--text-normal);
+  .mod-vertical .workspace-tab-header:not(.is-active):hover .workspace-tab-header-inner {
+    .workspace-tab-header-inner-title {
+      color: var(--text-normal);
+    }
+
+    svg {
+      color: var(--ctp-ui-accent-text);
+    }
   }
-}
 
-/* Stacked tabs */
-
-/* TODO disentangle all the tabs css */
-
-.mod-vertical .workspace-tabs.mod-stacked .workspace-tab-header:not(.is-active):hover .workspace-tab-header-inner {
-  --background-modifier-hover: transparent;
-  --background-modifier-active-hover: transparent;
-
-  .workspace-tab-header-inner-title {
-    color: rgb(var(--ctp-accent));
+  .workspace-tabs.mod-stacked .workspace-tab-header-inner:hover .workspace-tab-header-inner-title {
+    color: var(--ctp-ui-accent-text);
   }
 }
 
-.mod-vertical .workspace-tabs.mod-stacked .workspace-tab-header:not(.is-active) .workspace-tab-header-inner-close-button:hover svg {
-  color: var(--text-on-accent);
-}
+:is(.mod-left-split, .mod-right-split) .workspace-tab-header-container .workspace-tab-header-container-inner {
+  overflow: auto hidden;
+  min-width: 0;
+  scrollbar-width: none;
 
-.mod-vertical .workspace-tabs.mod-stacked .workspace-tab-header:not(.is-active) .workspace-tab-header-inner {
-  svg {
-    color: var(--text-muted);
+  > .workspace-tab-header {
+    flex-shrink: 0;
   }
 }
 
-.workspace .mod-root .workspace-tabs.mod-stacked .workspace-tab-header-inner:hover .workspace-tab-header-inner-title {
-  color: rgb(var(--ctp-accent)); // change to pink in full palette
-}
-
-.workspace .mod-root .workspace-tabs.mod-stacked .workspace-tab-container .workspace-tab-header-inner-icon:hover {
-  background-color: transparent;
+:is(.mod-left-split, .mod-right-split) .workspace-tab-header:is(.is-active, .has-active-menu) {
+  outline-offset: -1px;
 }

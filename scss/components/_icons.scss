@@ -1,42 +1,21 @@
-.clickable-icon,
-.mod-left-split .workspace-tab-header,
-.mod-right-split .workspace-tab-header {
+:is(.clickable-icon, .mod-left-split .workspace-tab-header, .mod-right-split .workspace-tab-header) {
   margin: 0 2px;
+}
 
-  &:hover {
-    --background-modifier-hover: rgb(var(--ctp-accent));
-    color: var(--text-on-accent);
-  }
-
-  &:hover svg {
-    color: var(--text-on-accent);
+@media (hover: hover) {
+  :is(.clickable-icon, .mod-left-split .workspace-tab-header, .mod-right-split .workspace-tab-header):not([aria-disabled="true"], :disabled, .modal-close-button, .workspace-tab-header-inner-close-button, [aria-label="Clear search history"]):hover {
+    background-color: var(--ctp-ui-hover);
   }
 }
 
-.clickable-icon[aria-disabled="true"]:hover {
-  background-color: rgb(var(--ctp-accent));
-}
+:is(.clickable-icon.is-active, .mod-left-split .workspace-tab-header:is(.is-active, .has-active-menu), .mod-right-split .workspace-tab-header:is(.is-active, .has-active-menu)) {
+  --icon-color-active: var(--ctp-ui-accent-text);
 
-.clickable-icon.is-active,
-.mod-left-split .workspace-tab-header.has-active-menu,
-.mod-right-split .workspace-tab-header.has-active-menu,
-.mod-left-split .workspace-tab-header.is-active,
-.mod-right-split .workspace-tab-header.is-active {
-  box-shadow:
-    inset 0 0 4px rgb(var(--ctp-crust)),
-    inset 0 0 6px rgb(var(--ctp-base));
+  color: var(--ctp-ui-accent-text);
   outline: 1px solid rgb(var(--ctp-surface1));
 
-
   svg {
-    color: rgb(var(--ctp-accent));
-  }
-
-  &:hover,
-  &:hover svg {
-    background-color: rgb(var(--ctp-accent));
-    box-shadow: none;
-    color: var(--text-on-accent);
+    color: inherit;
   }
 }
 
@@ -46,7 +25,7 @@
 .modal-close-button:hover {
   background-color: rgb(var(--ctp-red));
   box-shadow: 0 0 2px 1px rgb(var(--ctp-surface1));
-  color: rgb(var(--ctp-base));
+  color: var(--ctp-danger-text);
 }
 
 .workspace-tab-header-inner-close-button:hover {
@@ -69,14 +48,14 @@
 
 .mod-linux .titlebar-button:hover,
 .mod-windows .titlebar-button:hover {
-  background-color: rgb(var(--ctp-pink));
-  color: var(--text-on-accent);
+  background-color: var(--ctp-ui-hover);
+  color: var(--text-normal);
 }
 
 .mod-linux .titlebar-button.mod-close:hover,
 .mod-windows .titlebar-button.mod-close:hover {
   background-color: rgb(var(--ctp-red));
-  color: var(--text-on-accent);
+  color: var(--ctp-danger-text);
 }
 
 /*
@@ -104,10 +83,6 @@
   background-color: currentcolor;
   background-repeat: no-repeat;
   vertical-align: -2px;
-
-  &:hover {
-    color: var(--text-on-accent);
-  }
 }
 
 .tree-item-self.is-being-renamed:focus-within {
@@ -133,8 +108,6 @@
 
 .ctp-icon-hide {
   .nav-folder .nav-folder-title .nav-folder-title-content::before,
-  .nav-folder.is-collapsed .nav-folder-title .nav-folder-title-content::before,
-  .nav-folder .nav-folder-title .nav-folder-title-content::before,
   .nav-folder.is-collapsed .nav-folder-title .nav-folder-title-content::before {
     display: none;
   }
@@ -145,13 +118,6 @@
 */
 
 .markdown-source-view.mod-cm6 .pdf-embed .edit-block-button:hover {
-  background-color: rgb(var(--ctp-pink));
-  color: var(--text-on-accent);
-}
-
-/* Fix for #141 */
-
-.mod-left-split .workspace-tab-header-container .workspace-tab-header-container-inner,
-.mod-right-split .workspace-tab-header-container .workspace-tab-header-container-inner {
-overflow: visible;
+  background-color: var(--ctp-ui-hover);
+  color: var(--ctp-ui-accent-text);
 }

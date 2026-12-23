@@ -1,6 +1,6 @@
 select:focus,
 .dropdown:focus {
-  box-shadow: 0 0 0 2px rgb(var(--ctp-accent), 70%);
+  box-shadow: 0 0 0 2px rgb(var(--ctp-ui-accent), 70%);
 }
 
 textarea:active,
@@ -21,23 +21,38 @@ input[type="search"]:focus-visible,
 input[type="email"]:focus-visible,
 input[type="password"]:focus-visible,
 input[type="number"]:focus-visible {
-  box-shadow: 0 0 0 2px rgb(var(--ctp-accent), 70%);
+  box-shadow: 0 0 0 2px rgb(var(--ctp-ui-accent), 70%);
 }
 
 .checkbox-container {
-  --background-modifier-border-hover: rgb(var(--ctp-red));
+  --background-modifier-border-hover: rgb(var(--ctp-surface2));
+  --toggle-thumb-color: var(--text-normal);
 
-  box-shadow: 0 0 2px inset rgb(var(--ctp-base));
+  border-color: transparent;
+  background-color: rgb(var(--ctp-surface2));
 
-  &::after {
-    --toggle-thumb-color: var(--text-on-accent);
+  &.is-enabled {
+    --toggle-thumb-color: var(--ctp-ui-on-accent);
 
-    box-shadow: 0 0 4px rgb(var(--ctp-base));
+    background-color: var(--ctp-ui-accent-color);
   }
+}
 
-  &:hover {
-    box-shadow: none;
-  }
+input.slider {
+  --slider-track-background: rgb(var(--ctp-surface2));
+}
+
+/* Ordinary unchecked and checked boxes; custom task states are handled in vendors/checklists. */
+input[type="checkbox"]:not(:checked) {
+  border-color: rgb(var(--ctp-overlay0));
+  background-color: transparent;
+}
+
+input[type="checkbox"]:not([data-task=">"], [data-task="!"], [data-task="-"], [data-task="<"], [data-task="l"], [data-task="*"], [data-task="I"], [data-task="p"], [data-task="f"], [data-task="k"], [data-task="u"], [data-task="w"], [data-task="c"], [data-task="d"], [data-task="b"]):checked {
+  --checkbox-marker-color: var(--ctp-ui-on-accent);
+
+  border-color: transparent;
+  background-color: var(--ctp-ui-accent-color);
 }
 
 // Recolors copy button so it isn't broken on hover
@@ -69,5 +84,5 @@ input[type='datetime-local']::-webkit-datetime-edit-hour-field:focus,
 input[type='datetime-local']::-webkit-datetime-edit-second-field:active,
 input[type='datetime-local']::-webkit-datetime-edit-second-field:focus {
   background-color: var(--text-selection);
-  color: var(--text-on-accent);
+  color: var(--text-normal);
 }

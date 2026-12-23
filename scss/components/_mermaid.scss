@@ -4,11 +4,11 @@
 */
 
 .theme-dark .mermaid .mindmap-node  text {
-  fill: var(--text-on-accent) !important;
+  fill: rgb(var(--ctp-mantle)) !important;
 }
 
 .theme-light .mermaid .mindmap-node text {
-  fill: var(--text-on-accent) !important;
+  fill: rgb(var(--ctp-mantle)) !important;
 }
 
 /**
