@@ -142,6 +142,7 @@ page for the latest news.
 + [Aidavdw](https://github.com/Aidavdw)
 + [Andrea18500](https://github.com/Andrea18500)
 + [wwwillgunnn](https://github.com/wwwillgunnn)
++ [Aelverin](https://github.com/Aelverin)
 + The talented and kindhearted people in the Obsidian discord's
   CSS channel. In particular:
     + [Chetachi](https://github.com/chetachiezikeuzor/Yin-and-Yang-Theme/)
