@@ -122,6 +122,10 @@ body:not(.is-mobile) .mk-tree-item:hover {
   }
 }
 
+.mk-tree-item.nav-file-title:is(.is-active, .is-selected) > .mk-path-icon > button:not([style*="--label-color"]) > svg[stroke="currentColor"] {
+  --icon-color: var(--ctp-ui-on-accent);
+}
+
 .mk-options-menu__suggestions li:hover {
   background-color: var(--ctp-ui-hover);
   color: var(--text-normal);
