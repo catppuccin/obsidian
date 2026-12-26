@@ -67,7 +67,7 @@ body:not(.disable-folder-highlight) .tree-item-self.fn-is-active {
   --nav-collapse-icon-color-collapsed: var(--ctp-ui-on-accent);
   --icon-color: var(--ctp-ui-on-accent);
 
-  background-color: var(--ctp-ui-accent-color) !important;
+  background-color: var(--ctp-ui-accent-color);
   color: var(--ctp-ui-on-accent);
 
   &:hover {
