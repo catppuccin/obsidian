@@ -142,15 +142,19 @@ body:not(.is-mobile) .mk-tree-item:hover {
   color: var(--ctp-ui-accent-text) !important;
 }
 
+body:not(.is-mobile) .mk-folder-buttons button,
+body:not(.is-mobile) .mk-tree-item .mk-folder-buttons button:hover {
+  background-color: transparent;
+}
+
 body:not(.is-mobile) .mk-folder-buttons button {
   margin-left: 2px;
-  background-color: transparent !important;
   & svg { border-radius: 4px; }
 
   &:hover svg {
     background-color: rgb(var(--ctp-surface0));
     box-shadow: var(--box-shadow-large);
-    color: var(--text-normal) !important;
+    color: var(--text-normal);
     outline: 1px solid rgb(var(--ctp-surface1));
   }
 }
@@ -171,15 +175,16 @@ body:not(.disable-folder-highlight) .tree-item-self.fn-is-active {
 * 1. Highlight active date in Calendar Plugin
 */
 
-.active.svelte-q3wqg9, .day.svelte-q3wqg9:active,
-.active.today.svelte-q3wqg9{
-  background-color: rgb(var(--ctp-green)) !important;
-  color: var(--ctp-highlight-text) !important;
+#calendar-container .active.svelte-q3wqg9,
+#calendar-container .day.svelte-q3wqg9:active,
+#calendar-container .active.today.svelte-q3wqg9 {
+  background-color: rgb(var(--ctp-green));
+  color: var(--ctp-highlight-text);
 }
 
-.today.svelte-q3wqg9{
-  background-color: var(--ctp-ui-accent-color) !important;
-  color: var(--text-on-accent) !important;
+#calendar-container .today.svelte-q3wqg9 {
+  background-color: var(--ctp-ui-accent-color);
+  color: var(--text-on-accent);
 }
 
 /**
