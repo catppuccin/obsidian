@@ -175,7 +175,10 @@ body:not(.tasks) .markdown-source-view.mod-cm6 .HyperMD-task-line[data-task]:is(
 body:not(.tasks) .markdown-preview-view ul li[data-task="-"].task-list-item.is-checked,
 body:not(.tasks) li[data-task="-"].task-list-item.is-checked  {
   color: var(--text-faint);
-  text-decoration:line-through solid var(--text-faint) 1px;
+  text-decoration-line: line-through;
+  text-decoration-style: solid;
+  text-decoration-color: var(--text-faint);
+  text-decoration-thickness: 1px;
 }
 
 /* [*] Star */

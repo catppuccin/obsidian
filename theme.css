@@ -2780,7 +2780,10 @@ del,
 }
 
 .cm-s-obsidian .cm-link.cm-strikethrough {
-  text-decoration: line-through;
+  text-decoration-line: line-through;
+  text-decoration-style: solid;
+  text-decoration-color: currentcolor;
+  text-decoration-thickness: auto;
 }
 
 .markdown-rendered blockquote,
@@ -3379,7 +3382,10 @@ body:not(.ctp-tag-pill) .cm-hashtag.cm-hashtag-end {
   text-decoration-style: solid;
 }
 body:not(.ctp-tag-pill) .cm-hashtag.cm-hashtag-end:hover {
-  text-decoration: underline 1px rgb(var(--ctp-tag-pill-color, var(--ctp-accent)));
+  text-decoration-line: underline;
+  text-decoration-style: solid;
+  text-decoration-color: rgb(var(--ctp-tag-pill-color, var(--ctp-accent)));
+  text-decoration-thickness: 1px;
   text-underline-offset: 1px;
 }
 body:not(.ctp-tag-pill) .cm-hashtag::selection {
@@ -3441,7 +3447,10 @@ body:not(.ctp-tag-pill) .cm-hashtag::selection {
 */
 .cm-s-obsidian .cm-highlight.cm-link .cm-underline {
   color: var(--ctp-highlight-text);
-  text-decoration: var(--ctp-highlight-text) solid underline;
+  text-decoration-line: underline;
+  text-decoration-style: solid;
+  text-decoration-color: var(--ctp-highlight-text);
+  text-decoration-thickness: auto;
 }
 .cm-s-obsidian .cm-highlight.cm-link .cm-underline:hover {
   color: var(--ctp-highlight-text);
@@ -4142,7 +4151,7 @@ body.ctp-numbered-folder-colors .nav-folder:has(> .nav-folder-title:is([data-pat
   body.ctp-tighten-sidebar-padding .workspace-leaf-content[data-type=file-explorer] .nav-folder-title {
     --nav-item-padding: 3px var(--size-4-2) 2px var(--size-4-6);
     --nav-item-parent-padding: var(--nav-item-padding);
-    padding-block: 3px 2px !important;
+    padding-block: 3px 2px;
   }
 }
 @media (hover: hover) {
@@ -4670,7 +4679,10 @@ body:not(.tasks) .markdown-source-view.mod-cm6 .HyperMD-task-line[data-task]:is(
 body:not(.tasks) .markdown-preview-view ul li[data-task="-"].task-list-item.is-checked,
 body:not(.tasks) li[data-task="-"].task-list-item.is-checked {
   color: var(--text-faint);
-  text-decoration: line-through solid var(--text-faint) 1px;
+  text-decoration-line: line-through;
+  text-decoration-style: solid;
+  text-decoration-color: var(--text-faint);
+  text-decoration-thickness: 1px;
 }
 
 /* [*] Star */
