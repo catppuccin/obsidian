@@ -3,10 +3,7 @@
 * 2. CSS modified from obsidian forums post, !important seems to be req
 */
 
-.theme-dark .mermaid .mindmap-node  text {
-  fill: rgb(var(--ctp-mantle)) !important;
-}
-
+.theme-dark .mermaid .mindmap-node text,
 .theme-light .mermaid .mindmap-node text {
   fill: rgb(var(--ctp-mantle)) !important;
 }
