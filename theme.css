@@ -3466,10 +3466,7 @@ body:not(.ctp-tag-pill) .cm-hashtag::selection {
 * 1. Compatibility for mermaid mindmaps #73
 * 2. CSS modified from obsidian forums post, !important seems to be req
 */
-.theme-dark .mermaid .mindmap-node text {
-  fill: rgb(var(--ctp-mantle)) !important;
-}
-
+.theme-dark .mermaid .mindmap-node text,
 .theme-light .mermaid .mindmap-node text {
   fill: rgb(var(--ctp-mantle)) !important;
 }
