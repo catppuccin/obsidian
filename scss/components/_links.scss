@@ -30,7 +30,10 @@ body:not(.ctp-tag-pill) {
   }
 
   .cm-hashtag.cm-hashtag-end:hover {
-    text-decoration: underline 1px rgb(var(--ctp-tag-pill-color, var(--ctp-accent)));
+    text-decoration-line: underline;
+    text-decoration-style: solid;
+    text-decoration-color: rgb(var(--ctp-tag-pill-color, var(--ctp-accent)));
+    text-decoration-thickness: 1px;
     text-underline-offset: 1px;
   }
 
@@ -103,7 +106,10 @@ body:not(.ctp-tag-pill) {
 
 .cm-s-obsidian .cm-highlight.cm-link .cm-underline {
   color: var(--ctp-highlight-text);
-  text-decoration: var(--ctp-highlight-text) solid underline;
+  text-decoration-line: underline;
+  text-decoration-style: solid;
+  text-decoration-color: var(--ctp-highlight-text);
+  text-decoration-thickness: auto;
 
   &:hover {
     color: var(--ctp-highlight-text);

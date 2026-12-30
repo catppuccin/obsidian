@@ -67,7 +67,7 @@ body:not(.disable-folder-highlight) .tree-item-self.fn-is-active {
   --nav-collapse-icon-color-collapsed: var(--ctp-ui-on-accent);
   --icon-color: var(--ctp-ui-on-accent);
 
-  background-color: var(--ctp-ui-accent-color) !important;
+  background-color: var(--ctp-ui-accent-color);
   color: var(--ctp-ui-on-accent);
 
   &:hover {
@@ -601,7 +601,7 @@ body.ctp-numbered-folder-colors {
       --nav-item-padding: 3px var(--size-4-2) 2px var(--size-4-6);
       --nav-item-parent-padding: var(--nav-item-padding);
 
-      padding-block: 3px 2px !important;
+      padding-block: 3px 2px;
     }
   }
 }
